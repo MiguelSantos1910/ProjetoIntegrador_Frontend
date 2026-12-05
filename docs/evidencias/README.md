@@ -4,7 +4,8 @@ Prints e registros que comprovam os critérios do plano de ensino.
 
 ## Como foram geradas
 
-- **Painel web e API:** em 05/12/2026, com o back-end e o painel rodando localmente sobre **uma cópia do banco de desenvolvimento** (dados fictícios) e três contas de teste: `professor_teste`, `suporte_teste` e `aluno_teste`. Os prints foram tirados com o Chrome, entrando pela própria tela de login. O ativo "MONITOR DE VÍDEO 24" (EVIDÊNCIA)" e a ordem nº 15 foram criados só para estas evidências.
+- **Painel web e API:** em 05/12/2026, com o back-end e o painel rodando localmente sobre **um banco novo**, populado com o comando `seed_ativos` (16 ativos fictícios), e contas de teste com e-mails fictícios (`@exemplo.com`): `professor_teste`, `suporte_teste` e `aluno_teste`. Para os gráficos e o histórico terem conteúdo, foram registradas pela própria API cinco ordens de manutenção (pendente, em andamento, concluídas e cancelada), mudanças de status e de sala. O ativo "MONITOR DE VÍDEO 24" (EVIDÊNCIA)" foi criado só para mostrar o cadastro e a inativação.
+- Os prints foram tirados com o Chrome, entrando pela própria tela de login, com a página inteira visível, para os gráficos serem desenhados por completo.
 - **Sistema publicado:** só requisições de leitura (tela de login e redirecionamento para HTTPS).
 - Nenhum print ou registro mostra senha, token ou conteúdo de backup.
 
@@ -25,7 +26,7 @@ Prints e registros que comprovam os critérios do plano de ensino.
 | ✅ | [06-web-confirmar-inativacao](prints/06-web-confirmar-inativacao.png) | Confirmação de inativação |
 | ✅ | [07-web-ativo-inativado-historico](prints/07-web-ativo-inativado-historico.png) | Ativo inativado (não excluído), com "Inativação do ativo" no histórico |
 | ✅ | [08-web-manutencao](prints/08-web-manutencao.png) | Cadastro de ordem de manutenção |
-| ✅ | [09-web-detalhe-ordem](prints/09-web-detalhe-ordem.png) | Ordem registrada, em andamento |
+| ✅ | [09-web-detalhe-ordem](prints/09-web-detalhe-ordem.png) | Ordem de manutenção registrada, em andamento |
 | ✅ | [10-web-relatorios](prints/10-web-relatorios.png) | Relatórios com indicadores e filtros de exportação |
 | ✅ | [11-web-perfis](prints/11-web-perfis.png) | Gerenciamento de perfis (professor) |
 

@@ -1,6 +1,6 @@
 # Evidências da API — segurança e backup
 
-Gerado em **05/12/2026 10:03** com chamadas reais à API do Easy Asset, rodando localmente (`127.0.0.1:8765`) sobre **uma cópia do banco de desenvolvimento**, com dados fictícios. Tokens e senhas foram omitidos.
+Gerado em **05/12/2026 10:23** com chamadas reais à API do Easy Asset, rodando localmente (`127.0.0.1:8765`) sobre **um banco novo, populado com o `seed_ativos`**, com dados fictícios. Tokens e senhas foram omitidos.
 
 
 ## 1. Acesso sem autenticação (R2)
@@ -233,14 +233,14 @@ Resposta: **201** (esperado 201) ✅
 
 ```json
 {
-  "nome": "db_20261205_100314.sqlite3",
+  "nome": "db_20261205_102333.sqlite3",
   "tipo": "db",
-  "criado_em": "2026-12-05T10:03:14-03:00",
-  "tamanho_bytes": 258048,
+  "criado_em": "2026-12-05T10:23:33-03:00",
+  "tamanho_bytes": 241664,
   "contagens": {
     "ativos": 17,
-    "usuarios": 17,
-    "ordens": 8
+    "usuarios": 5,
+    "ordens": 5
   }
 }
 ```
@@ -262,7 +262,7 @@ Resposta: **200** (esperado 200) ✅
 **Restaurar SEM a confirmação** — usuário: `professor_teste`
 
 ```http
-POST /api/backups/db_20261205_100314.sqlite3/restaurar/
+POST /api/backups/db_20261205_102333.sqlite3/restaurar/
 {}
 ```
 Resposta: **400** (esperado 400) ✅
@@ -276,7 +276,7 @@ Resposta: **400** (esperado 400) ✅
 **Restaurar com a confirmação** — usuário: `professor_teste`
 
 ```http
-POST /api/backups/db_20261205_100314.sqlite3/restaurar/
+POST /api/backups/db_20261205_102333.sqlite3/restaurar/
 {"confirmacao": "RESTAURAR"}
 ```
 Resposta: **200** (esperado 200) ✅
@@ -284,25 +284,25 @@ Resposta: **200** (esperado 200) ✅
 ```json
 {
   "restaurado": {
-    "nome": "db_20261205_100314.sqlite3",
+    "nome": "db_20261205_102333.sqlite3",
     "tipo": "db",
-    "criado_em": "2026-12-05T10:03:14-03:00",
-    "tamanho_bytes": 258048,
+    "criado_em": "2026-12-05T10:23:33-03:00",
+    "tamanho_bytes": 241664,
     "contagens": {
       "ativos": 17,
-      "usuarios": 17,
-      "ordens": 8
+      "usuarios": 5,
+      "ordens": 5
     }
   },
   "backup_seguranca": {
-    "nome": "pre_restauracao_20261205_100314.sqlite3",
+    "nome": "pre_restauracao_20261205_102333.sqlite3",
     "tipo": "pre_restauracao",
-    "criado_em": "2026-12-05T10:03:14-03:00",
-    "tamanho_bytes": 258048,
+    "criado_em": "2026-12-05T10:23:33-03:00",
+    "tamanho_bytes": 241664,
     "contagens": {
       "ativos": 17,
-      "usuarios": 17,
-      "ordens": 8
+      "usuarios": 5,
+      "ordens": 5
     }
   }
 }
@@ -326,28 +326,36 @@ A sala voltou ao valor do backup: **sim ✅**
 
 ## 7. Registro das ações (auditoria, R14)
 
-Consulta `GET /api/contas/auditoria/` feita pelo `professor_teste`. Eventos dos usuários de teste e de backup, do mais recente para o mais antigo:
+Consulta `GET /api/contas/auditoria/` feita pelo `professor_teste`, do mais recente para o mais antigo (até 25 eventos):
 
 | Data e hora | Evento | Usuário | Descrição |
 |---|---|---|---|
-| 2026-12-05 10:03:36 | `LOGIN` | professor_teste | Login realizado com sucesso. |
-| 2026-12-05 10:03:14 | `LOGIN` | professor_teste | Login realizado com sucesso. |
-| 2026-12-05 10:03:14 | `BACKUP_RESTAURADO` | professor_teste | Banco restaurado a partir de db_20261205_100314.sqlite3 por professor_teste. Estado anterior salvo em pre_rest |
-| 2026-12-05 10:03:14 | `LOGIN` | aluno_teste | Login realizado com sucesso. |
-| 2026-12-05 10:03:14 | `LOGIN` | suporte_teste | Login realizado com sucesso. |
-| 2026-12-05 10:03:14 | `LOGIN` | professor_teste | Login realizado com sucesso. |
-| 2026-12-05 10:03:13 | `LOGIN_BLOQUEADO` | bloqueio_teste | Tentativa de login durante bloqueio ativo. Tempo restante: 180 segundos. |
-| 2026-12-05 10:03:13 | `LOGIN_BLOQUEADO` | bloqueio_teste | Limite de cinco tentativas atingido. Acesso bloqueado por 3 minutos. |
-| 2026-12-05 10:03:13 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 5 de 5. |
-| 2026-12-05 10:03:13 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 4 de 5. |
-| 2026-12-05 10:03:13 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 3 de 5. |
-| 2026-12-05 10:03:13 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 2 de 5. |
-| 2026-12-05 10:03:13 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 1 de 5. |
-| 2026-11-04 18:59:27 | `BACKUP_BAIXADO` | miguel | Backup db_20261104_180256.sqlite3 baixado pelo painel. |
-| 2026-11-04 18:52:36 | `BACKUP_BAIXADO` | miguel | Backup db_20261104_180256.sqlite3 baixado pelo painel. |
-| 2026-11-04 18:02:56 | `BACKUP_CRIADO` | miguel | Backup db_20261104_180256.sqlite3 gerado pelo painel. |
+| 2026-12-05 10:23:34 | `LOGIN` | professor_teste | Login realizado com sucesso. |
+| 2026-12-05 10:23:33 | `LOGIN` | professor_teste | Login realizado com sucesso. |
+| 2026-12-05 10:23:33 | `BACKUP_RESTAURADO` | professor_teste | Banco restaurado a partir de db_20261205_102333.sqlite3 por professor_teste. Estado anterior salvo em pre_rest |
+| 2026-12-05 10:23:33 | `CADASTRO_FALHA` | Não identificado | Cadastro recusado durante a validação. Campos com erro: papel. |
+| 2026-12-05 10:23:33 | `LOGIN` | aluno_teste | Login realizado com sucesso. |
+| 2026-12-05 10:23:33 | `LOGIN` | suporte_teste | Login realizado com sucesso. |
+| 2026-12-05 10:23:33 | `LOGIN` | professor_teste | Login realizado com sucesso. |
+| 2026-12-05 10:23:32 | `LOGIN_BLOQUEADO` | bloqueio_teste | Tentativa de login durante bloqueio ativo. Tempo restante: 180 segundos. |
+| 2026-12-05 10:23:32 | `LOGIN_BLOQUEADO` | bloqueio_teste | Limite de cinco tentativas atingido. Acesso bloqueado por 3 minutos. |
+| 2026-12-05 10:23:32 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 5 de 5. |
+| 2026-12-05 10:23:32 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 4 de 5. |
+| 2026-12-05 10:23:32 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 3 de 5. |
+| 2026-12-05 10:23:32 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 2 de 5. |
+| 2026-12-05 10:23:31 | `LOGIN_FALHA` | bloqueio_teste | Falha na autenticação. Tentativa 1 de 5. |
+| 2026-12-05 10:22:53 | `LOGIN` | aluno_teste | Login realizado com sucesso. |
+| 2026-12-05 10:21:14 | `LOGIN` | professor_teste | Login realizado com sucesso. |
+| 2026-12-05 10:21:05 | `LOGIN_BLOQUEADO` | Não identificado | Limite de cinco tentativas atingido. Acesso bloqueado por 3 minutos. |
+| 2026-12-05 10:21:05 | `LOGIN_FALHA` | Não identificado | Falha na autenticação. Tentativa 5 de 5. |
+| 2026-12-05 10:21:03 | `LOGIN_FALHA` | Não identificado | Falha na autenticação. Tentativa 4 de 5. |
+| 2026-12-05 10:21:02 | `LOGIN_FALHA` | Não identificado | Falha na autenticação. Tentativa 3 de 5. |
+| 2026-12-05 10:21:00 | `LOGIN_FALHA` | Não identificado | Falha na autenticação. Tentativa 2 de 5. |
+| 2026-12-05 10:20:59 | `LOGIN_FALHA` | Não identificado | Falha na autenticação. Tentativa 1 de 5. |
+| 2026-12-05 10:20:25 | `LOGIN` | professor_teste | Login realizado com sucesso. |
+| 2026-12-05 10:20:25 | `LOGIN` | suporte_teste | Login realizado com sucesso. |
 
-Observação: a restauração devolve o banco inteiro ao estado do backup, inclusive a auditoria; por isso aparecem os eventos anteriores ao backup e a própria restauração (registrada depois dela).
+Observação: a restauração devolve o banco inteiro ao estado do backup, inclusive a auditoria. Por isso o evento de geração do backup não aparece (foi gravado depois da cópia), enquanto a restauração aparece (foi gravada depois de restaurar).
 
 ## 8. Comunicação só por HTTPS no sistema publicado (R9)
 
