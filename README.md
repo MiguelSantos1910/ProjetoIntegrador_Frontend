@@ -6,6 +6,8 @@ O painel é o ambiente de administração: cadastro e consulta de ativos, inativ
 
 **Versão publicada (HTTPS):** painel em <https://projeto-integrador-frontend-beryl.vercel.app/> e API em <https://miguel1910.pythonanywhere.com/api/>.
 
+**Documentação do projeto:** [relatório técnico](docs/relatorio-tecnico.md), [manual de uso](docs/manual-de-uso.md), [apresentação](docs/apresentacao/Easy_Asset_Apresentacao.pdf) e [evidências](docs/evidencias/README.md), reunidos em [`docs/`](docs/README.md).
+
 ## Sumário
 
 - [Tecnologias](#tecnologias)
