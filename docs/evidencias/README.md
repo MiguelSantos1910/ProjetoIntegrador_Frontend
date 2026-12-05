@@ -74,25 +74,3 @@ Prints e registros que comprovam os critérios do plano de ensino.
 | ✅ | [53-app-configuracoes](prints/53-app-configuracoes.png) | Perfil, papel e troca de senha |
 | ✅ | [54-app-aluno-sem-abrir-chamado](prints/54-app-aluno-sem-abrir-chamado.png) | **Aluno**: vê o ativo e o modelo 3D, mas **sem o botão "Abrir chamado"** |
 | ✅ | [55-web-historico-acao-do-app](prints/55-web-historico-acao-do-app.png) | No **painel web**, a "Manutenção do ativo" registrada pelo app (resp.: suporte_teste) |
-
-**Registro do teste no dispositivo** (*a equipe precisa fazer*, em um celular Android com o APK):
-
-| Item | Resultado |
-|---|---|
-| Aparelho e versão do Android | |
-| Versão do app (APK) | |
-| Data do teste | |
-| Leitura do QR | ☐ funcionou ☐ falhou |
-| Modelo 3D e etiquetas | ☐ funcionou ☐ falhou |
-| Digitar código | ☐ funcionou ☐ falhou |
-| Observações | |
-
-## 5. Gestão do projeto — *a equipe precisa fazer*
-
-| | Arquivo ou link | O que mostrar |
-|:-:|---|---|
-| ☐ | `50-kanban.png` + link do quadro | Quadro Kanban com tarefas, responsáveis e prazos |
-| ☐ | `51-cronograma.png` | Cronograma das etapas E1 a E5 |
-| ☐ | `52-riscos.png` | Registro dos riscos do projeto e das decisões tomadas |
-| ☐ | link | Vídeo do pitch (3 min 36 s) |
-| ☐ | link | Vídeo curto de contingência com a demonstração do fluxo |
