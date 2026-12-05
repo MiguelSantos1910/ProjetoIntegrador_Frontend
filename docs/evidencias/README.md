@@ -52,21 +52,30 @@ Prints e registros que comprovam os critérios do plano de ensino.
 | ✅ | [api-seguranca-e-backup.md §6](api-seguranca-e-backup.md) | Backup gerado → dado alterado → restauração recusada sem confirmação → restaurada com confirmação → **dado de volta ao valor do backup** |
 | ✅ | [api-seguranca-e-backup.md §7](api-seguranca-e-backup.md) | Restauração registrada na auditoria |
 
-## 4. App Android e Realidade Aumentada — *a equipe precisa fazer*
+## 4. App mobile e Realidade Aumentada
 
-Estes prints dependem do celular. Salve em `prints/` com o nome indicado.
+**Como foram gerados:** o mesmo código do app Flutter foi compilado para web e aberto no Chrome em tamanho de celular (412 × 915), ligado à mesma API local das evidências acima. A câmera foi simulada pelo Chrome com uma imagem da **etiqueta QR gerada pelo painel** para o gabinete PAT-GAB-02, e o app **leu esse QR de verdade**. Por isso estes prints valem como evidência das telas e do fluxo, mas **não substituem o teste em um celular Android**, pedido no plano de ensino (registro no fim desta seção).
 
-| | Print | O que mostrar |
+| | Print | O que mostra |
 |:-:|---|---|
-| ☐ | `40-app-login.png` | Tela de login do app |
-| ☐ | `41-app-leitura-qr.png` | App lendo o QR e mostrando o ativo correto |
-| ☐ | `42-ra-modelo-3d.png` | Modelo 3D com as etiquetas tipo, status, patrimônio e sala sobre a câmera |
-| ☐ | `43-ra-sem-modelo.png` | Ativo de um tipo sem modelo: dados no painel sobre a câmera |
-| ☐ | `44-app-digitar-codigo.png` | Consulta convencional pelo **Digitar código** |
-| ☐ | `45-app-abrir-chamado.png` | Chamado aberto pelo app |
-| ☐ | `46-web-historico-do-app.png` | No painel, a ação feita pelo app aparecendo no histórico |
+| ✅ | [40-app-login](prints/40-app-login.png) | Tela de login do app |
+| ✅ | [41-app-inicio](prints/41-app-inicio.png) | Dashboard do app com o resumo dos ativos |
+| ✅ | [42-ra-modelo-3d](prints/42-ra-modelo-3d.png) | QR lido pela câmera e **modelo 3D sobre a imagem**, com as etiquetas **tipo, status, patrimônio e sala** presas ao modelo |
+| ✅ | [43-ra-tela-cheia](prints/43-ra-tela-cheia.png) | Modelo 3D em tela cheia, com as etiquetas |
+| ✅ | [44-app-abrir-chamado](prints/44-app-abrir-chamado.png) | Abrir chamado a partir do ativo lido, já com o ativo selecionado |
+| ✅ | [45-app-chamado-aberto](prints/45-app-chamado-aberto.png) | Chamado nº 6 registrado pelo app |
+| ✅ | [46-app-detalhe-chamado](prints/46-app-detalhe-chamado.png) e [46b](prints/46b-app-detalhe-chamado-acoes.png) | Detalhe do chamado: ativo já "Em manutenção", histórico e ações de atendimento (suporte) |
+| ✅ | [47-app-camera-indisponivel-alternativa](prints/47-app-camera-indisponivel-alternativa.png) | Câmera indisponível: o app orienta a digitar o código |
+| ✅ | [48-app-digitar-codigo](prints/48-app-digitar-codigo.png) | Consulta convencional pelo **Digitar código** |
+| ✅ | [49-app-consulta-convencional](prints/49-app-consulta-convencional.png) | Ativo encontrado pelo código (monitor, sem modelo 3D): nome, tipo, patrimônio, local e status |
+| ✅ | [50-app-ativos](prints/50-app-ativos.png) | Lista de ativos com busca e filtros por status |
+| ✅ | [51-app-acompanhar-chamados](prints/51-app-acompanhar-chamados.png) | Acompanhar chamados, com o chamado aberto pelo app |
+| ✅ | [52-app-localizar-ativo](prints/52-app-localizar-ativo.png) | Localizar ativo por sala |
+| ✅ | [53-app-configuracoes](prints/53-app-configuracoes.png) | Perfil, papel e troca de senha |
+| ✅ | [54-app-aluno-sem-abrir-chamado](prints/54-app-aluno-sem-abrir-chamado.png) | **Aluno**: vê o ativo e o modelo 3D, mas **sem o botão "Abrir chamado"** |
+| ✅ | [55-web-historico-acao-do-app](prints/55-web-historico-acao-do-app.png) | No **painel web**, a "Manutenção do ativo" registrada pelo app (resp.: suporte_teste) |
 
-**Registro do teste no dispositivo** (preencher):
+**Registro do teste no dispositivo** (*a equipe precisa fazer*, em um celular Android com o APK):
 
 | Item | Resultado |
 |---|---|
